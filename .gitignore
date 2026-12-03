@@ -1,0 +1,23 @@
+data/raw/
+results/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+data/hf_cache/
+.pytest_cache/
+.ruff_cache/
+report/build/
+
+# Machine-specific service configuration and credentials.
+config/default.yaml
+config/*.local.yaml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+
+# Generated experiments include endpoint metadata and archived local config.
+artifacts/

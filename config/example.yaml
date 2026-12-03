@@ -1,0 +1,32 @@
+# Copy to config/default.yaml and configure services locally. Never commit credentials.
+model:
+  model_type: gcn
+  hidden_dim: 64
+  num_layers: 2
+  heads: 4
+  dropout: 0.1
+  embed_dim: 64
+training:
+  epochs: 50
+  lr: 0.001
+  batch_size: 16
+  weight_decay: 0.0001
+search:
+  k: 5
+  allow_add: true
+  allow_remove: true
+llm:
+  model: openai/your-model
+  api_base: ''
+  api_key: ''
+  temperature: 0.0
+  max_tokens: 2000
+  reasoning_effort: low
+  total_budget: 250000
+  max_context_per_agent: 10000
+embeddings:
+  api_base: ''
+  model: Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0
+  dim: 64
+data_dir: data/raw
+seed: 42

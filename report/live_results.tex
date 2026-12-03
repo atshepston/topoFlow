@@ -1,0 +1,164 @@
+\section{Live Search Results}
+\subsection{Prospective transfer to published tasks}
+Table~\ref{tab:search} reports the first prospective search phase. On tasks
+74 and 223, the GNN's highest-ranked candidate achieves a mean hidden-test
+fraction of 1.0. On task 129, its highest-ranked candidate achieves 0.0,
+despite other candidates in the same pool achieving 1.0. The mean $k=1$
+score is therefore 0.667, below random selection's exact subset expectation
+of 0.843 on these three pools. This is direct evidence that acceptable
+aggregate prediction does not guarantee reliable greedy topology selection
+after transfer to the Qwen execution setup.
+
+At $k=3$, GNN selection contains a best-scoring candidate on every task.
+However, every size-three subset in these first three pools also contains
+a candidate with mean score 1.0. Matching the oracle at that budget is
+therefore insufficient to establish a benefit over random selection.
+The fixed cost-heuristic tie order also attains 1.0. Since its scores are
+constant within each task, this result reflects the tie order rather than
+learned discrimination between topologies.
+
+\input{generated/published_table.tex}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{../artifacts/published_search/objective_scores.pdf}
+\caption{First-phase published-task outcomes. Points are separate workflow
+executions; horizontal marks are candidate means. Labels identify the base
+or a single added/deleted edge. The output node and tests remain fixed.}
+\Description{Three panels show two execution outcomes for each of seven
+candidate topologies on MBPP tasks 74, 223, and 129. Several candidates fail
+while others pass all supplied tests.}
+\label{fig:objective}
+\end{figure*}
+
+These outcomes have concrete failure modes. Of 42 first-phase workflows,
+six fail to deliver a parsable final implementation. All six designated
+outputs stop at the completion-token limit. Other candidates return code
+that passes all or some tests. We count incomplete delivered artifacts as
+task failures under the declared contract, and distinguish them from
+infrastructure failures. This interpretation is narrower than asserting
+that a topology changed the model's underlying algorithmic ability.
+
+\subsection{Adaptation and fresh validation}
+We first perform a retrospective diagnostic using the measured first-phase
+outcomes. In each fold, the GNN receives the existing FLORA training set
+plus measured candidate means from two Qwen tasks, while the third Qwen
+task is held out. This changes the failed $k=1$ selection on task 129 from
+0.0 to 1.0 and preserves 1.0 on the other two tasks. Because these are cached
+cross-validation results, they are an exploratory indication, not a new
+prospective search success or a reduction in actual API expenditure.
+
+The fresh second phase tests this indication on tasks 67, 123, and 71,
+chosen by continuing the same AST-size ordering. A source-only model and
+a model augmented with all 21 first-phase candidate means are trained
+with the same architecture, seed, and epoch count. All six published
+evaluation-task IDs are excluded from the FLORA training sample. Both
+models' rankings are saved before collecting the 42 new workflow outcomes.
+
+\input{generated/published_adapted_table.tex}
+The adaptation helps on task 123, changing the selected score from 0.0 to
+1.0, but hurts on task 67, changing it from 1.0 to 0.0. Both models attain
+1.0 on task 71. Thus average $k=1$ quality remains 0.667 for both models.
+The improvement in the earlier cached diagnostic does not establish a
+consistent benefit on fresh tasks. This contrast is why cached adaptation
+and prospective validation are reported separately.
+
+At $k=3$, both models again find candidates with mean test fraction 1.0
+on all three fresh tasks. Random selection has expectation 0.986, 0.714,
+and 1.0, respectively. Across both phases, $k=3$ GNN selection attains
+1.0 on all six tasks, while the mean random expectation is 0.950. The
+fixed cost tie order also attains 1.0 at $k=3$. These small-pool results
+support a bounded search capability, but not a strong claim that GNN
+guidance is necessary or consistently superior to simple alternatives.
+
+The complete two-phase reference collection uses 84 workflow executions,
+336 agent invocations, and 317,948 provider-reported tokens. A $k=3$
+selection policy would validate three rather than seven candidates per
+task: 24 instead of 56 agent invocations with two repetitions. That is a
+57\% smaller selection budget. The study itself pays the full reference
+collection cost; the smaller number describes policy evaluation within
+that reference, not calls that were never issued.
+
+\subsection{Measured edge importance}
+All twelve base edges in each phase have actual removal executions, for
+24 edge checks across the six published tasks. Table~\ref{tab:edges} shows
+the complete four-edge example for task 223. Removing edge $1\to2$ reduces
+the observed mean score from 1.0 to 0.0. The surrogate assigns it a positive
+importance, but ranks edge $0\to1$ higher even though that removal has no
+observed quality loss. Surrogate sensitivity therefore fails to identify
+the most damaging intervention in this example.
+
+\input{generated/edge_table.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../artifacts/published_search/edge_validation.pdf}
+\caption{Predicted versus measured removal effects in phase one. Each
+point is an edge. Measured effects reuse base repetitions and are not
+independent causal estimates.}
+\Description{A scatter plot compares surrogate score drops with observed
+hidden-test score drops after removing edges on three tasks. The two
+quantities do not have a consistent relationship.}
+\label{fig:edges}
+\end{figure}
+
+On task 129, every single-edge removal improves the observed score from
+0.0 to 1.0. This does not imply communication is universally harmful.
+Here the fixed output budget and the amount and style of upstream context
+affect whether the final agent delivers executable code. The raw traces
+retain both the earlier agents' code and the incomplete final artifacts,
+which makes this mechanism visible. An analysis restricted to surrogate
+scores or aggregate judge ratings would miss that distinction.
+
+\subsection{Budget and runtime robustness}
+Across both published phases, 19 of 84 final artifacts are invalid, and
+20 designated outputs stop at the generation-token limit. The distinction
+matters because a response may contain a complete early code block and
+then exhaust its budget on additional material. We run a separate,
+exploratory check that doubles the per-agent completion budget for all
+six base workflows, with two repetitions and the original evaluator.
+It is a post-hoc robustness check, not a replacement for the primary results.
+Mean base-workflow quality increases from 0.639 to 0.917. Tasks 129 and 123
+improve from 0.0 to 1.0, while task 71 declines from 1.0 to 0.5. Thus a
+larger cap changes the comparison without uniformly solving delivery failures.
+\IfFileExists{generated/budget_sensitivity_table.tex}{
+\input{generated/budget_sensitivity_table.tex}
+}{The doubled-budget measurements are in progress.}
+
+For portability, we replay all 84 saved artifacts in a public, pinned
+Python container without new agent calls. The reference implementation
+for task 123 exceeds the original two-second test allowance in this
+runtime. We therefore use a separately recorded ten-second allowance,
+calibrated on the reference code, for this portability check. All 84
+artifact scores match the original results. This supports score stability
+under that replay; it is not a claim that wall-clock limits are invariant
+across interpreters or hosts.
+
+The saved 11,435-parameter surrogate scores all 21 first-phase candidates
+in approximately five milliseconds on one local CPU thread, including
+warm hash-feature construction. The median first-phase four-agent workflow
+takes approximately fifteen seconds. Local ranking is consequently a
+small part of this setup's execution latency. The central limitation is
+ranking utility, not the computational cost of evaluating the surrogate.
+
+\subsection{Supplementary complex-task pilot}
+\IfFileExists{generated/pilot_table.tex}{
+\input{generated/pilot_table.tex}
+}{The three-repeat complex-task pilot is still collecting measurements.}
+Debugging's chain scores 0.8, 0.6, and 0.8, while its star and layered
+runs all score 0.9. For system design, the chain scores 0.9 throughout;
+star and layered means are 0.867 and 0.833. These are task-dependent
+patterns under a broad judge, with only three repetitions and two tasks.
+They are descriptive observations rather than a general causal conclusion.
+An input audit also finds that the two tasks produce identical GNN input
+tensors for each shared topology: their role prompts are generic and task
+metadata is not passed to the GNN. Additional data alone cannot remove this
+representational ambiguity; a task-conditioned predictor is needed to model
+these task-specific outcomes.
+
+The fixed judge distinguishes correct and incorrect simple functions and
+refusals in a six-fixture sanity check. It assigns an incomplete design
+0.8 and a complete multi-agent trace 0.9. This rejects the possibility of
+an entirely constant scorer, but does not establish fine-grained validity
+on complex implementations. Judge compression, complete-trace scoring,
+and delivered-artifact testing remain different measurement settings.
+We do not infer that task complexity alone explains differences between
+the pilot and the published-task experiments.
