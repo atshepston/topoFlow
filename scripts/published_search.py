@@ -12,6 +12,7 @@ import logging
 import random
 import sys
 import time
+from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 
@@ -319,15 +320,7 @@ def run(args):
             raise RuntimeError(f"Execution/evaluation failed; inspect {output}")
         print(f"  pass_rate={record['score']:.3f}, tokens={execution.total_tokens}", flush=True)
 
-    graphs = []
-    for row in existing:
-        if row["status"] != "ok":
-            continue
-        graph = _dict_to_graph(row["graph"])
-        graph.performance, graph.label = row["score"], int(row["score"] > 0.5)
-        graph.metadata["measured_tokens"] = row["execution"]["total_tokens"]
-        graphs.append(graph)
-    aggregated = aggregate_repeats(graphs)
+    aggregated = aggregate_measurements(existing)
     reports = []
     for task in tasks:
         measured = {
@@ -369,6 +362,22 @@ def run(args):
     }
     write_json(output / "budget_comparison.json", report)
     return report
+
+
+def aggregate_measurements(records):
+    """Keep per-repeat token costs independent when in-memory graph metadata aliases."""
+    from topoflow.experiments.budget import aggregate_repeats
+    from topoflow.graph.combined_dataset import _dict_to_graph
+
+    graphs = []
+    for row in records:
+        if row["status"] != "ok":
+            continue
+        graph = _dict_to_graph(deepcopy(row["graph"]))
+        graph.performance, graph.label = row["score"], int(row["score"] > 0.5)
+        graph.metadata["measured_tokens"] = row["execution"]["total_tokens"]
+        graphs.append(graph)
+    return aggregate_repeats(graphs)
 
 
 def main():

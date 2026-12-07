@@ -7,7 +7,7 @@ __pycache__/
 data/hf_cache/
 .pytest_cache/
 .ruff_cache/
-report/build/
+/report/
 
 # Machine-specific service configuration and credentials.
 config/default.yaml
@@ -21,3 +21,22 @@ config/*.local.yaml
 
 # Generated experiments include endpoint metadata and archived local config.
 artifacts/
+
+# Local authoring material; curated public figures/results live under docs/.
+/ArchitectureDiagram.png
+/REPORT_WRITING_GUIDE.md
+/*_draft.tex
+/*_snippet.tex
+/*_snippets.tex
+/appendix_license_review.txt
+
+# Packaging, coverage, editor state, and notebook checkpoints.
+/build/
+/dist/
+.coverage
+htmlcov/
+.mypy_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+*.log

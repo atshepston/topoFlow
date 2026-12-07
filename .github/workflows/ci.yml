@@ -1,0 +1,31 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install source and development dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Lint
+        run: ruff check src tests scripts
+      - name: Check publication files and history
+        run: python scripts/check_publication.py --history
+      - name: Verify source-only checkout
+        env:
+          PYTHON_BIN: python
+        run: ./reproduce.sh --verify
