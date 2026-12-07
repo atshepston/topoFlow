@@ -1,5 +1,5 @@
 data/raw/
-results/
+/results/
 .venv/
 __pycache__/
 *.pyc
@@ -20,7 +20,7 @@ config/*.local.yaml
 .DS_Store
 
 # Generated experiments include endpoint metadata and archived local config.
-artifacts/
+/artifacts/
 
 # Local authoring material; curated public figures/results live under docs/.
 /ArchitectureDiagram.png

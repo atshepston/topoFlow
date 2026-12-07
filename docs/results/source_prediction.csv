@@ -1,0 +1,6 @@
+model,brier,log_loss,r2,within_task_concordance,recorded_pool_top1_quality,scope
+GAT,0.16588333636223854,0.4967051391307085,0.25982404315705265,0.7724427086324738,0.902002861230329,Nested task-grouped source development; observational recorded-pool selection
+No-edge GAT,0.16585647937608114,0.49672322906072264,0.259943879759468,0.7699730055711906,0.8977110157367668,Nested task-grouped source development; observational recorded-pool selection
+Pooled nodes,0.16582394893840705,0.4972924971358303,0.2600890314567992,0.7718683590833382,0.8977110157367668,Nested task-grouped source development; observational recorded-pool selection
+Cost/size,0.19710301410965284,0.5730234027390336,0.12052099225530377,0.6233128481994141,0.8476394849785408,Nested task-grouped source development; observational recorded-pool selection
+Prevalence,0.22442117162256453,0.6411443826693107,-0.0013733692865387503,0.5,0.6322817809920938,Nested task-grouped source development; observational recorded-pool selection

@@ -1,0 +1,53 @@
+{
+  "scope": "Curated copies only; raw evidence is not included in Git.",
+  "files": [
+    {
+      "path": "docs/figures/topoflow_architecture.png",
+      "source": "artifacts/architecture_figure_v1/topoflow_architecture.png",
+      "sha256": "85c4c3a1bf804ba06356a844dfe197d3dc25fed2173c5e3860c6903025309584",
+      "bytes": 133604
+    },
+    {
+      "path": "docs/figures/topoflow_architecture.pdf",
+      "source": "artifacts/architecture_figure_v1/topoflow_architecture.pdf",
+      "sha256": "b1745b8ab1f200ee458cdf4d8d2ec6a1b534a746782d1b8fe01f576fe47e9047",
+      "bytes": 33005
+    },
+    {
+      "path": "docs/figures/workflow_layouts.pdf",
+      "source": "artifacts/layout_overview_v2/workflow_layouts.pdf",
+      "sha256": "d5aede1d1c6a48637cb146865618080ff136eec5355d1d5d81ed0a0444dcfac8",
+      "bytes": 22565
+    },
+    {
+      "path": "docs/figures/confirmation_by_family.pdf",
+      "source": "artifacts/confirmation_assets_v2/confirmation_by_family.pdf",
+      "sha256": "4a891747d58d9c9b6f14f99ec76af3eb2ebf391538edc5977ee2569b872dc2d5",
+      "bytes": 30719
+    },
+    {
+      "path": "docs/results/source_prediction.csv",
+      "source": "artifacts/final_assets_v2/source_prediction.csv",
+      "sha256": "9e7139919503a1b12a6b45d874234c6f63c1bd1c2701df69ef00ebcf9ca28c58",
+      "bytes": 991
+    },
+    {
+      "path": "docs/results/development_prediction.csv",
+      "source": "artifacts/fifteen_family_assets_v1/prediction_metrics.csv",
+      "sha256": "497b42c8ad4fe32e2bbe534bf118ee88d92372fcf80fc51a5c2056f74e34d84a",
+      "bytes": 678
+    },
+    {
+      "path": "docs/results/confirmation_prediction.csv",
+      "source": "artifacts/confirmation_assets_v1/prediction_metrics.csv",
+      "sha256": "363c042aea19d9115cbc2be76e7d22b937f192922e82ccaeef5d7a6f668c1085",
+      "bytes": 659
+    },
+    {
+      "path": "docs/results/confirmation_policy.csv",
+      "source": "artifacts/confirmation_assets_v1/policy_summary.csv",
+      "sha256": "2e60c3c7dfce8057bc74ac79f3224fb3ac1db3fa55e5476ac55d4c44476edc88",
+      "bytes": 4989
+    }
+  ]
+}
